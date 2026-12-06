@@ -49,7 +49,7 @@ class NimbusMCPServer:
         )
         self.interaction = interaction
         self._http_thread: threading.Thread | None = None
-        self._fast_mcp: Any = None
+        self._mcp_server: Any = None
 
     @staticmethod
     def response_tools() -> list[dict]:
@@ -237,15 +237,11 @@ class NimbusMCPServer:
         if self._http_thread and self._http_thread.is_alive():
             return f"http://{host}:{port}/mcp"
 
-        from mcp.server.fastmcp import FastMCP
+        from mcp.server.mcpserver import MCPServer
 
-        server = FastMCP(
+        server = MCPServer(
             "Nimbus Local Knowledge Tools",
             instructions="Two local tools only: retrieve_data and ingest_data.",
-            host=host,
-            port=port,
-            stateless_http=True,
-            json_response=True,
         )
 
         @server.tool(name="retrieve_data", description=self.response_tools()[0]["description"])
@@ -266,9 +262,9 @@ class NimbusMCPServer:
                 },
             )
 
-        self._fast_mcp = server
+        self._mcp_server = server
         self._http_thread = threading.Thread(
-            target=lambda: server.run(transport="streamable-http"),
+            target=lambda: server.run(transport="streamable-http", host=host, port=port, stateless_http=True, json_response=True),
             name="nimbus-mcp",
             daemon=True,
         )
