@@ -456,7 +456,8 @@ def experiments_for(tmp_path):
 
 
 def wait_done(runner, experiment_id):
-    deadline = time.time() + 10
+    # 60 s: each case commits to SQLite twice, which is slow on the Windows CI runner. A stuck run still fails.
+    deadline = time.time() + 60
     while runner.get(experiment_id)["status"] in {"queued", "running"} and time.time() < deadline:
         time.sleep(0.02)
     return runner.get(experiment_id)
