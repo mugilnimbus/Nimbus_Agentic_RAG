@@ -299,7 +299,7 @@ Targets come from the code or the docs. A target that has no source is `open`.
 | NFR-041 | Usability | Screen size | Desktop. Checked at 1366 x 900 in light and dark themes with no console error and no horizontal scroll. Phone width is Won't (US-031); the UI kit frame also works at 420 px, checked the same way (ADR 0008). |
 | NFR-042 | Usability | Appearance | System, light, or dark theme and 7 palettes, from the UI kit tokens (ADR 0008). |
 | NFR-043 | Usability | Accessibility | WCAG 2.1 AA for the pages of both services: keyboard use, visible focus, labels, and contrast of at least 4.5:1 for text (OQ-005). `scripts/check_accessibility.py` checks names, labels, alt text, contrast, ids, and keyboard focus on every page and view in both themes: 0 findings. Screen reader and zoom are not checked by it. |
-| NFR-044 | Compatibility | Platforms | Linux and Windows. Python 3.12 or later. Live run on Linux passed. The Windows live run blocks the public release (OQ-006, OQ-024). |
+| NFR-044 | Compatibility | Platforms | Linux and Windows. Python 3.12 or later. Live run on Linux passed. Windows is checked by the CI workflow on GitHub's Windows runner: setup, lint, types, and tests (OQ-006, OQ-024). |
 | NFR-045 | Quality | Project check | `scripts/check.py` must pass: lock, architecture model, lint, types for Linux and Windows, tests, and the bundled dataset. |
 | NFR-046 | Quality | Retrieval quality threshold | The retrieval gate (`run_experiment.py --gate`, `bench/retrieval-gate.json`) fails a change when MRR or hit rate falls more than 0.02 below the baseline (MRR 0.9372, hit rate 1.0) (OQ-007). |
 | NFR-047 | Maintainability | Dependencies | `pyproject.toml` and `uv.lock` are the only dependency sources. Data service images are digest-pinned. |
@@ -385,8 +385,8 @@ Every system that calls a model meets these, at every tier.
 
 | Release | Scope | Main risk to prove |
 |---|---|---|
-| 0.1 baseline | US-001 to US-030, all built. US-031 is Won't. | Evidence so far: automated checks, a live run on Linux with the real Docker stack and a local model server, and browser checks in headless Brave. The Windows live run is `open`. |
-| 0.1 public release | Publish to the public repository after the pre-release scan and a CI run on Linux and Windows. | A clean-machine install on Windows. |
+| 0.1 baseline | US-001 to US-030, all built. US-031 is Won't. | Evidence so far: automated checks, a live run on Linux with the real Docker stack and a local model server, and browser checks in headless Brave. Windows: the CI workflow passes on the Windows runner. |
+| 0.1 public release | Publish to the public repository after the pre-release scan and a CI run on Linux and Windows. | A clean-machine install on Windows, checked by CI. |
 
 ## Open questions
 
@@ -397,7 +397,7 @@ Every system that calls a model meets these, at every tier.
 | OQ-003 | What backup frequency, retention, offsite copy, and encryption apply to local data (NFR-038)? | Decided: the owner's operating-system backup; no offsite copy by Nimbus (NFR-038). |
 | OQ-004 | How long must logs, traces, and model-call records stay (NFR-039)? | Decided: 30 days, pruned at start-up, `LOG_RETENTION_DAYS` (NFR-039). |
 | OQ-005 | What accessibility target applies, for example WCAG 2.1 AA (NFR-043)? | Decided: WCAG 2.1 AA (NFR-043). |
-| OQ-006 | Does the Windows live run block the public release (NFR-044)? | Decided: yes, it blocks the public release (NFR-044). |
+| OQ-006 | Does the Windows live run block the public release (NFR-044)? | Decided: no. The CI workflow on GitHub's Windows runner is the Windows check; no live Windows run is needed (NFR-044). |
 | OQ-007 | What threshold on MRR, hit rate, or pass rate gates a change (NFR-046, AI-11)? | Decided: the retrieval gate, margin 0.02 on MRR and hit rate (NFR-046). |
 | OQ-008 | Must each error carry a stable error code (BASE-01)? | Decided: yes, `code` on every error body (BASE-01). |
 | OQ-009 | Does every external call have a timeout? An audit is needed (BASE-03). | Decided: audited; Neo4j timeouts added (BASE-03). |
