@@ -1,0 +1,110 @@
+{
+  "baseline": {
+    "mrr": 0.9372,
+    "hit_rate": 1.0
+  },
+  "dataset": "bundled",
+  "ingestion": {
+    "name": "Gate ingestion",
+    "stages": {
+      "chunking": {
+        "option": "structure_aware",
+        "size_words": 360
+      },
+      "cleaning": {
+        "option": "normalize"
+      },
+      "embedded_text": {
+        "option": "header_and_chunk"
+      },
+      "embedding": {
+        "model": {
+          "connection": "default",
+          "model": "text-embedding-embeddinggemma-2"
+        },
+        "option": "model"
+      },
+      "extraction": {
+        "ocr": true,
+        "option": "standard"
+      },
+      "keywords": {
+        "count": 8,
+        "option": "word_tokens"
+      },
+      "questions": {
+        "option": "none"
+      },
+      "stores": {
+        "databases": [
+          "vector",
+          "graph",
+          "sql"
+        ],
+        "option": "selected"
+      },
+      "summary": {
+        "option": "first_words",
+        "words": 48
+      }
+    }
+  },
+  "margin": 0.02,
+  "retrieval": {
+    "name": "Gate retrieval",
+    "stages": {
+      "answer": {
+        "option": "none"
+      },
+      "context": {
+        "expansion": "none",
+        "option": "set",
+        "top_k": 6
+      },
+      "cutoff": {
+        "min_score": 0.0,
+        "option": "relative"
+      },
+      "fusion": {
+        "k": 60,
+        "option": "rrf"
+      },
+      "graph_expansion": {
+        "option": "auto"
+      },
+      "judge": {
+        "option": "none"
+      },
+      "mode": {
+        "option": "balanced"
+      },
+      "policy": {
+        "option": "retrieve_first"
+      },
+      "rerankers": [
+        {
+          "candidate_pool": 12,
+          "model_name": "ms-marco-TinyBERT-L-2-v2",
+          "option": "flashrank"
+        }
+      ],
+      "search": {
+        "bm25": true,
+        "bm25_weight": 1.0,
+        "databases": [
+          "vector",
+          "graph",
+          "sql"
+        ],
+        "graph_weight": 1.0,
+        "option": "branches",
+        "scope": "hybrid",
+        "sql_weight": 1.0,
+        "vector_weight": 1.0
+      },
+      "transform": {
+        "option": "none"
+      }
+    }
+  }
+}

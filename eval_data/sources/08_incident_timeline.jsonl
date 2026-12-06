@@ -1,0 +1,5 @@
+{"marker":"INC-482-CERES","time":"2027-05-11T14:02:00Z","event":"detected","detail":"Ceres edge requests began failing TLS validation"}
+{"marker":"INC-482-CERES","time":"2027-05-11T14:06:00Z","event":"triage","detail":"The edge-gamma certificate was found to be expired"}
+{"marker":"INC-482-CERES","time":"2027-05-11T14:11:00Z","event":"rotation","detail":"A replacement certificate was deployed to edge-gamma"}
+{"marker":"INC-482-CERES","time":"2027-05-11T14:16:00Z","event":"mitigated","detail":"Traffic recovered; detection-to-mitigation time was 14 minutes"}
+{"marker":"INC-482-CERES","time":"2027-05-11T14:28:00Z","event":"root_cause","detail":"Automatic renewal was disabled during a previous migration"}

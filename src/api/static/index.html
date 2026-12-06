@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-palette="violet">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nimbus · Chat</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/tokens.css?v=2"><link rel="stylesheet" href="/kit.css?v=3">
+  <link rel="stylesheet" href="/app.css?v=12">
+  <script src="/kit.js?v=2" defer></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="/"><img class="logo" src="/logo-mark.png" alt="" width="26" height="26">Nimbus</a>
+      <div class="chips" id="chips" aria-label="At a glance">
+        <button class="chip" type="button" id="services-chip" data-open="tpl-services" data-hint="Whether the databases and storage behind the chat answer. Click for each one."><span class="mark idle"></span>Services <b>…</b></button>
+      </div>
+      <button class="search" type="button" aria-label="Search or run a command">Find a page or action <kbd>Ctrl K</kbd></button>
+    </header>
+    <div class="shell" data-pane="main">
+      <nav class="rail" aria-label="Apps">
+        <a href="/" aria-current="page" aria-label="Chat" data-hint="Chat: ask questions about your files."><svg viewBox="0 0 24 24"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-7l-4 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg></a>
+        <a href="/dashboard" aria-label="Dashboard" data-hint="Dashboard: files, ingestion, logs, and settings."><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></a>
+        <a href="#" id="bench-link" aria-label="Test bench" data-hint="Test bench: compare pipeline settings on test data."><svg viewBox="0 0 24 24"><path d="M9 4h6M10 4v6l-5 9a1 1 0 0 0 .9 1.5h12.2A1 1 0 0 0 19 19l-5-9V4"/><path d="M8 15h8"/></svg></a>
+        <a class="bottom" href="/dashboard#settings" aria-label="Settings" data-hint="Settings: models, ingestion, retrieval, and appearance."><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></a>
+      </nav>
+      <aside class="side" aria-label="Sessions">
+        <div class="side-head"><h2 class="side-title">Sessions</h2><button class="btn sm primary" type="button" id="new-session" data-hint="Start a fresh conversation. Older ones stay in this list.">New session</button></div>
+        <div class="list sessions" id="sessions" aria-busy="true">
+          <div class="item"><span class="skel"></span><span class="skel"></span></div>
+          <div class="item"><span class="skel"></span><span class="skel"></span></div>
+          <div class="item"><span class="skel"></span><span class="skel"></span></div>
+        </div>
+      </aside>
+      <main class="main" id="chat-main">
+        <div class="main-inner narrow chat-inner">
+          <div class="page-head"><div><div class="crumb">Chat</div><h1 id="session-title">New session</h1></div></div>
+          <section id="messages" class="message-stream" aria-label="Messages"></section>
+          <footer class="composer">
+            <div id="image-preview" class="image-preview" hidden></div>
+            <div class="composer-line">
+              <button id="attach-image" class="btn icon" type="button" aria-label="Attach an image" data-hint="Attach an image to ask about it. PNG, JPEG, WebP, GIF, or BMP, up to 10 MB."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.5l-8.5 8.5a5.5 5.5 0 0 1-8-8l9-9a3.7 3.7 0 0 1 5.2 5.2l-9 9a1.8 1.8 0 0 1-2.6-2.6l8-8"/></svg></button>
+              <textarea id="message-input" class="textarea" rows="1" placeholder="Ask about your files" aria-label="Message"></textarea>
+              <select id="agent-mode" class="select" aria-label="Agent mode" data-hint="Fast: one search. Balanced: two searches and one detail lookup. Deep: up to the step limit in Settings.">
+                <option value="fast">Fast</option>
+                <option value="balanced" selected>Balanced</option>
+                <option value="deep">Deep</option>
+              </select>
+              <button id="send" class="btn icon primary" type="button" aria-label="Send message" data-hint="Send the message." data-key="Enter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+            </div>
+            <input id="image-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" hidden>
+          </footer>
+        </div>
+      </main>
+    </div>
+    <nav class="mobile-tabs" data-pane-tabs aria-label="Panes"><button data-pane="side" aria-selected="false">Sessions</button><button data-pane="main" aria-selected="true">Chat</button></nav>
+  </div>
+  <template id="tpl-services" data-title="Services"><p class="muted small">Loading…</p></template>
+  <span hidden data-cmd="Chat|page|/"></span><span hidden data-cmd="Dashboard|page|/dashboard"></span><span hidden data-cmd="Settings|page|/dashboard#settings"></span><span hidden data-cmd="Test bench|page|#" id="cmd-bench"></span>
+  <script type="module" src="/chat.js?v=12"></script>
+</body>
+</html>

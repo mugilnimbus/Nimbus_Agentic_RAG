@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-palette="violet">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nimbus · Manifest</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/tokens.css?v=2"><link rel="stylesheet" href="/kit.css?v=3">
+  <link rel="stylesheet" href="/app.css?v=12">
+  <script src="/kit.js?v=2" defer></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="/"><img class="logo" src="/logo-mark.png" alt="" width="26" height="26">Nimbus</a>
+      <div class="chips" id="chips" aria-label="At a glance">
+        <button class="chip" type="button" id="services-chip" data-open="tpl-services" data-hint="Whether the databases and storage behind the chat answer. Click for each one."><span class="mark idle"></span>Services <b>…</b></button>
+      </div>
+      <button class="search" type="button" aria-label="Search or run a command">Find a page or action <kbd>Ctrl K</kbd></button>
+    </header>
+    <div class="shell" data-pane="main">
+      <nav class="rail" aria-label="Apps">
+        <a href="/" aria-label="Chat" data-hint="Chat: ask questions about your files."><svg viewBox="0 0 24 24"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-7l-4 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg></a>
+        <a href="/dashboard" id="rail-dashboard" aria-current="page" aria-label="Dashboard" data-hint="Dashboard: files, ingestion, logs, and settings."><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></a>
+        <a href="#" id="bench-link" aria-label="Test bench" data-hint="Test bench: compare pipeline settings on test data."><svg viewBox="0 0 24 24"><path d="M9 4h6M10 4v6l-5 9a1 1 0 0 0 .9 1.5h12.2A1 1 0 0 0 19 19l-5-9V4"/><path d="M8 15h8"/></svg></a>
+        <a class="bottom" href="/dashboard#settings" id="rail-settings" aria-label="Settings" data-hint="Settings: models, ingestion, retrieval, and appearance."><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></a>
+      </nav>
+      <aside class="side" aria-label="Sections">
+        <div class="side-head"><h2 class="side-title">Dashboard</h2></div>
+        <div class="list" id="manifest-nav">
+          <div class="group"><span>Workspace</span></div>
+          <a class="item" href="/dashboard#overview"><span class="name">Overview</span></a>
+          <a class="item sel" aria-current="true" href="/dashboard#assets"><span class="name">Assets</span></a>
+          <a class="item" href="/dashboard#ingestion"><span class="name">Ingestion</span></a>
+          <a class="item" href="/dashboard#pipeline"><span class="name">Pipeline</span></a>
+          <div class="group"><span>Observability</span></div>
+          <a class="item" href="/dashboard#ingestion_logs"><span class="name">Ingestion Logs</span></a>
+          <a class="item" href="/dashboard#retrieval_logs"><span class="name">Retrieval Logs</span></a>
+          <a class="item" href="/dashboard#performance"><span class="name">Performance</span></a>
+          <a class="item" href="/dashboard#logs"><span class="name">Logs</span></a>
+          <div class="group"><span>System</span></div>
+          <a class="item" href="/dashboard#prompts"><span class="name">Prompts</span></a>
+          <a class="item" href="/dashboard#settings"><span class="name">Settings</span></a>
+        </div>
+      </aside>
+      <main class="main">
+        <div class="main-inner">
+          <div class="page-head"><div><div class="crumb"><a class="link" href="/dashboard#assets">Assets</a> / Manifest</div><h1 id="manifest-title">Manifest</h1></div><div class="row"><a class="btn" href="/dashboard#assets" data-hint="Back to the asset list.">Back to assets</a><button id="copy-manifest" class="btn primary" type="button" disabled data-hint="Copy the whole manifest as JSON.">Copy JSON</button></div></div>
+          <p class="muted small" id="manifest-subtitle"></p>
+          <section id="manifest-body" class="stack" aria-live="polite"></section>
+        </div>
+      </main>
+    </div>
+    <nav class="mobile-tabs" data-pane-tabs aria-label="Panes"><button data-pane="side" aria-selected="false">Sections</button><button data-pane="main" aria-selected="true">Manifest</button></nav>
+  </div>
+  <template id="tpl-services" data-title="Services"><p class="muted small">Loading…</p></template>
+  <span hidden data-cmd="Chat|page|/"></span><span hidden data-cmd="Dashboard|page|/dashboard"></span><span hidden data-cmd="Test bench|page|#" id="cmd-bench"></span><span hidden data-cmd="Overview|Workspace|/dashboard#overview"></span><span hidden data-cmd="Assets|Workspace|/dashboard#assets"></span><span hidden data-cmd="Ingestion|Workspace|/dashboard#ingestion"></span><span hidden data-cmd="Pipeline|Workspace|/dashboard#pipeline"></span><span hidden data-cmd="Ingestion Logs|Observability|/dashboard#ingestion_logs"></span><span hidden data-cmd="Retrieval Logs|Observability|/dashboard#retrieval_logs"></span><span hidden data-cmd="Performance|Observability|/dashboard#performance"></span><span hidden data-cmd="Logs|Observability|/dashboard#logs"></span><span hidden data-cmd="Prompts|System|/dashboard#prompts"></span><span hidden data-cmd="Settings|System|/dashboard#settings"></span>
+  <script type="module" src="/manifest.js?v=5"></script>
+</body>
+</html>

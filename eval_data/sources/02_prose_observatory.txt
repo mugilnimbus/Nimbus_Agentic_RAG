@@ -1,0 +1,10 @@
+Aurora Observatory keeps the Meridian Six camera available for time-domain
+surveys. The operations marker is AURORA-MERIDIAN-6. Engineers service the
+camera on the second Tuesday of every month at 03:20 UTC.
+
+Calibration begins by inserting the cobalt filter. The controller captures
+eighteen dark frames before the dome is reopened. If cloud cover exceeds seven
+oktas, the calibration is deferred until the next clear window.
+
+The archive operator signs the nightly ledger only after the checksum report
+and the thermal drift report both show green status.

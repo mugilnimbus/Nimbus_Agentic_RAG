@@ -1,0 +1,6 @@
+marker,timestamp,sensor,temperature_c,pressure_bar,status
+VEGA-VX09-914,2027-04-08T09:00:00Z,VX-01,42.8,1.01,normal
+VEGA-VX09-914,2027-04-08T09:05:00Z,VX-04,68.2,1.18,warning
+VEGA-VX09-914,2027-04-08T09:10:00Z,VX-07,74.6,1.42,warning
+VEGA-VX09-914,2027-04-08T09:15:00Z,VX-09,91.4,1.37,critical
+VEGA-VX09-914,2027-04-08T09:20:00Z,VX-04,61.0,1.12,recovering

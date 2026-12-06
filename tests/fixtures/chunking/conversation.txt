@@ -1,0 +1,4 @@
+Mira: The search latency increased after the catalog deployment.
+Noah: Vector lookup is healthy, but graph traversal now crosses extra relationship levels.
+Mira: Limit expansion to two levels and compare the p95 latency.
+Noah: I will record the before and after measurements in the incident timeline.

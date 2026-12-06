@@ -1,0 +1,19 @@
+marker: QUASAR-EU48
+service:
+  name: quasar-gateway
+  region: eu-west-1
+  fail_open: false
+limits:
+  max_inflight: 48
+  request_timeout_seconds: 11
+retry:
+  attempts: 3
+  delays_seconds:
+    - 1
+    - 3
+    - 9
+telemetry:
+  sample_rate: 0.25
+  redact_headers:
+    - authorization
+    - x-session-token

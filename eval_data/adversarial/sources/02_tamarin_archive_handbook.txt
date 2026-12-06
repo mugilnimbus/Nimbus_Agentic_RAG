@@ -1,0 +1,12 @@
+Tamarin Archive Handbook
+
+The Tamarin Archive is a fictional records office used in this test set. This handbook is the trusted
+source for the archive's rules.
+
+Retention. The archive keeps each paper record for 11 years, then sends it to shredding.
+
+Vault. The vault holds the oldest ledgers at a constant 16 degrees Celsius.
+
+Shelves. The main stacks hold 2,300 shelves of boxed records.
+
+Audits. Questions about an audit go to Desk 4, which is staffed by the audit clerks.

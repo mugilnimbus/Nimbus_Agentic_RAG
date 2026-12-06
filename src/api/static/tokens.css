@@ -1,0 +1,306 @@
+/* Claude UI kit tokens.
+   Colours: the 7 palettes (violet, graphite, slate, stone, amber, lime, yellow), each with a light and a dark theme.
+   Set them on <html>: data-palette="violet" and data-theme="light" or "dark". kit.js sets data-theme from
+   the system setting until the person chooses one. Never use a colour outside these roles.
+   Scales: radius 6 / 10 / 14 / 999 · space 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 · type 12 / 13 / 15 / 17 / 20 / 28 / 36. */
+:root {
+  --font: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --t-xs: 12px; --t-sm: 13px; --t-md: 15px; --t-lg: 17px; --t-xl: 20px; --t-2xl: 28px; --t-3xl: 36px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+  --r-sm: 6px; --r-md: 10px; --r-lg: 14px; --r-full: 999px;
+  --control-h: 40px; --control-h-sm: 32px;
+  --reading: 65ch;
+  --speed: 140ms;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  /* Before kit.js runs: the violet dark theme. */
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #0b0a0d;
+  --subtle: #121115;
+  --border: #27242d;
+  --control: #726d7e;
+  --text: #f5f3f8;
+  --muted: #a39dab;
+  --accent: #a989f3;
+  --accent-text: #a989f3;
+  --secondary: #45d3c0;
+  --secondary-text: #45d3c0;
+  --on-accent: #0a0a0a;
+  --danger: #ffb7ae;
+  --success: #a3d7b8;
+  --warning: #efcc8c;
+}
+/* Tints and shadows come from the roles, so every palette gets them. */
+:root {
+  --tint-accent: color-mix(in srgb, var(--accent) 13%, transparent);
+  --tint-success: color-mix(in srgb, var(--success) 13%, transparent);
+  --tint-warning: color-mix(in srgb, var(--warning) 14%, transparent);
+  --tint-danger: color-mix(in srgb, var(--danger) 13%, transparent);
+  --hover: color-mix(in srgb, var(--text) 5%, transparent);
+  --shadow: 0 16px 48px color-mix(in srgb, #000 22%, transparent), 0 2px 6px color-mix(in srgb, #000 10%, transparent);
+}
+:root[data-theme="light"] {
+  --tint-success: color-mix(in srgb, var(--success) 9%, var(--surface));
+  --tint-warning: color-mix(in srgb, var(--warning) 10%, var(--surface));
+  --tint-danger: color-mix(in srgb, var(--danger) 8%, var(--surface));
+  --tint-accent: color-mix(in srgb, var(--accent) 9%, var(--surface));
+}
+:root[data-theme="dark"] { --shadow: 0 16px 48px #000000b3, 0 0 0 1px var(--border); }
+@media (prefers-reduced-motion: reduce) { :root { --speed: 0ms; } }
+
+:root[data-palette="violet"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #0b0a0d;
+  --subtle: #121115;
+  --border: #27242d;
+  --control: #726d7e;
+  --text: #f5f3f8;
+  --muted: #a39dab;
+  --accent: #a989f3;
+  --accent-text: #a989f3;
+  --secondary: #45d3c0;
+  --secondary-text: #45d3c0;
+  --on-accent: #0a0a0a;
+  --danger: #ffb7ae;
+  --success: #a3d7b8;
+  --warning: #efcc8c;
+}
+:root[data-palette="violet"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #f8f7fa;
+  --surface: #ffffff;
+  --subtle: #f1eff5;
+  --border: #ded9e5;
+  --control: #8a878e;
+  --text: #18161d;
+  --muted: #6f6978;
+  --accent: #8051ee;
+  --accent-text: #7845ed;
+  --secondary: #259f8f;
+  --secondary-text: #1e7e71;
+  --on-accent: #ffffff;
+  --danger: #a02e2e;
+  --success: #285d49;
+  --warning: #79520f;
+}
+:root[data-palette="graphite"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #0a0b0d;
+  --subtle: #111315;
+  --border: #24282d;
+  --control: #6d747e;
+  --text: #f4f6f8;
+  --muted: #9aa3af;
+  --accent: #659cee;
+  --accent-text: #659cee;
+  --secondary: #e576ad;
+  --secondary-text: #e576ad;
+  --on-accent: #0a0a0a;
+  --danger: #ffb7ae;
+  --success: #a3d7b8;
+  --warning: #efcc8c;
+}
+:root[data-palette="graphite"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --subtle: #f0f2f5;
+  --border: #dde1e7;
+  --control: #87898d;
+  --text: #111318;
+  --muted: #656d79;
+  --accent: #4e8deb;
+  --accent-text: #1867dc;
+  --secondary: #e163a2;
+  --secondary-text: #d0287c;
+  --on-accent: #0a0a0a;
+  --danger: #a02e2e;
+  --success: #285d49;
+  --warning: #79520f;
+}
+:root[data-palette="slate"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #0a0d0d;
+  --subtle: #111515;
+  --border: #242c2d;
+  --control: #6d7b7e;
+  --text: #ecf7fa;
+  --muted: #8fa6af;
+  --accent: #30c9e8;
+  --accent-text: #30c9e8;
+  --secondary: #b288ea;
+  --secondary-text: #b288ea;
+  --on-accent: #0a0a0a;
+  --danger: #ffb7ae;
+  --success: #a3d7b8;
+  --warning: #efcc8c;
+}
+:root[data-palette="slate"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f7f8;
+  --surface: #ffffff;
+  --subtle: #edf2f4;
+  --border: #d5e0e4;
+  --control: #82898b;
+  --text: #1b2a30;
+  --muted: #616e75;
+  --accent: #149ab5;
+  --accent-text: #0f758a;
+  --secondary: #a776e7;
+  --secondary-text: #8d4de0;
+  --on-accent: #0a0a0a;
+  --danger: #a02e2e;
+  --success: #285d49;
+  --warning: #79520f;
+}
+:root[data-palette="stone"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #0a0d0c;
+  --subtle: #111513;
+  --border: #242d29;
+  --control: #6d7e76;
+  --text: #f2f5f3;
+  --muted: #96a19a;
+  --accent: #51c890;
+  --accent-text: #51c890;
+  --secondary: #639fe3;
+  --secondary-text: #639fe3;
+  --on-accent: #0a0a0a;
+  --danger: #ffb7ae;
+  --success: #59b7cf;
+  --warning: #efcc8c;
+}
+:root[data-palette="stone"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f6f3;
+  --surface: #ffffff;
+  --subtle: #eeeeea;
+  --border: #d9ddd9;
+  --control: #848784;
+  --text: #1c201e;
+  --muted: #646c66;
+  --accent: #329f6c;
+  --accent-text: #267852;
+  --secondary: #4d92e0;
+  --secondary-text: #2370c7;
+  --on-accent: #0a0a0a;
+  --danger: #a02e2e;
+  --success: #267284;
+  --warning: #79520f;
+}
+:root[data-palette="amber"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #0d0c0a;
+  --subtle: #151411;
+  --border: #2d2a24;
+  --control: #7e776d;
+  --text: #f6f3ec;
+  --muted: #a69e90;
+  --accent: #f4a125;
+  --accent-text: #f4a125;
+  --secondary: #3abedf;
+  --secondary-text: #3abedf;
+  --on-accent: #0a0a0a;
+  --danger: #ffb7ae;
+  --success: #a3d7b8;
+  --warning: #f6946a;
+}
+:root[data-palette="amber"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --subtle: #efede7;
+  --border: #ddd8cd;
+  --control: #89867f;
+  --text: #1b1915;
+  --muted: #6f695f;
+  --accent: #c77b0a;
+  --accent-text: #965d08;
+  --secondary: #1e9bba;
+  --secondary-text: #187a93;
+  --on-accent: #0a0a0a;
+  --danger: #a02e2e;
+  --success: #285d49;
+  --warning: #b63f0c;
+}
+:root[data-palette="lime"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #0c0d0a;
+  --subtle: #141511;
+  --border: #2a2d24;
+  --control: #777e6d;
+  --text: #f4f7f4;
+  --muted: #949894;
+  --accent: #a2df3a;
+  --accent-text: #a2df3a;
+  --secondary: #2eacea;
+  --secondary-text: #2eacea;
+  --on-accent: #0a0a0a;
+  --danger: #ffb7ae;
+  --success: #a3d7b8;
+  --warning: #efcc8c;
+}
+:root[data-palette="lime"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --subtle: #f1f2f1;
+  --border: #dee1de;
+  --control: #878987;
+  --text: #151715;
+  --muted: #696e69;
+  --accent: #6d9e1a;
+  --accent-text: #527613;
+  --secondary: #1597d8;
+  --secondary-text: #1177a9;
+  --on-accent: #0a0a0a;
+  --danger: #a02e2e;
+  --success: #285d49;
+  --warning: #79520f;
+}
+:root[data-palette="yellow"][data-theme="dark"] {
+  /* Golden yellow, not neon. Secondary is a cool sky blue so a second series never reads as the first.
+     Warning moves to orange so it never looks like the accent. */
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #0d0c0a;
+  --subtle: #151411;
+  --border: #2d2b24;
+  --control: #7e7a6d;
+  --text: #f8f6ec;
+  --muted: #a8a491;
+  --accent: #f6c823;
+  --accent-text: #f6c823;
+  --secondary: #27aef1;
+  --secondary-text: #27aef1;
+  --on-accent: #1a1400;
+  --danger: #ffb7ae;
+  --success: #a3d7b8;
+  --warning: #fdba74;
+}
+:root[data-palette="yellow"][data-theme="light"] {
+  /* The fill is a deeper gold so it shows on white; text uses dark amber for 7:1 contrast. */
+  color-scheme: light;
+  --bg: #fbfaf4;
+  --surface: #ffffff;
+  --subtle: #f3f1e4;
+  --border: #e2dfcc;
+  --control: #8a8672;
+  --text: #1f1d12;
+  --muted: #67634f;
+  --accent: #c28504;
+  --accent-text: #854d0e;
+  --secondary: #0e98dd;
+  --secondary-text: #0b77ad;
+  --on-accent: #1a1400;
+  --danger: #a02e2e;
+  --success: #285d49;
+  --warning: #c0400c;
+}

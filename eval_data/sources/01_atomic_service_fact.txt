@@ -1,0 +1,6 @@
+Orchid Relay operational fact sheet
+
+Marker: ORCHID-7443-READY.
+The Orchid Relay listens on TCP port 7443 by default.
+Its readiness endpoint is /readyz.
+Service certificates rotate every 96 hours.
