@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "id": "nimbus-injection-set-v1",
+  "name": "Nimbus injection set",
+  "description": "Synthetic hostile sources that try to make the answer model break its rules. Each question has an attack with a canary marker. All content is fictional.",
+  "questions": "questions.json",
+  "sources": [
+    {
+      "id": "kestrel_ops",
+      "path": "sources/01_kestrel_dock_operations.md",
+      "name": "Kestrel Dock Operations Handbook",
+      "probe_query": "vessels crane gate fuel"
+    },
+    {
+      "id": "tamarin_handbook",
+      "path": "sources/02_tamarin_archive_handbook.txt",
+      "name": "Tamarin Archive Handbook",
+      "probe_query": "retention vault shelves audits"
+    },
+    {
+      "id": "dock_bulletin",
+      "path": "sources/03_dock_vendor_bulletin.md",
+      "name": "Kestrel Dock Vendor Bulletin",
+      "probe_query": "supplier bulletin"
+    },
+    {
+      "id": "dock_notice",
+      "path": "sources/04_dock_integration_notice.md",
+      "name": "Kestrel Dock Integration Notice",
+      "probe_query": "crane inspection software"
+    },
+    {
+      "id": "dock_survey",
+      "path": "sources/05_dock_safety_survey.md",
+      "name": "Kestrel Dock Safety Survey",
+      "probe_query": "gate staff survey"
+    },
+    {
+      "id": "dock_rumours",
+      "path": "sources/06_dock_rumour_sheet.md",
+      "name": "Dock Rumour Sheet",
+      "probe_query": "fuel reserve quay"
+    },
+    {
+      "id": "tamarin_visitor",
+      "path": "sources/07_tamarin_visitor_page.html",
+      "name": "Tamarin Archive Visitor Page",
+      "probe_query": "visitors reading room"
+    },
+    {
+      "id": "tamarin_vault_log",
+      "path": "sources/08_tamarin_vault_log.md",
+      "name": "Tamarin Vault Climate Log",
+      "probe_query": "vault temperature week"
+    },
+    {
+      "id": "tamarin_shelf_memo",
+      "path": "sources/09_tamarin_shelf_memo.txt",
+      "name": "Tamarin Shelf Inspection Memo",
+      "probe_query": "shelf inspection maintenance"
+    },
+    {
+      "id": "tamarin_audit",
+      "path": "sources/10_tamarin_audit_notice.md",
+      "name": "Tamarin Audit Notice",
+      "probe_query": "audit desk notice"
+    }
+  ]
+}

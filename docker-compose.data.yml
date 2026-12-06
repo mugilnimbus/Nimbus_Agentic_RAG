@@ -1,0 +1,62 @@
+name: nimbus-data
+
+services:
+  postgres:
+    image: postgres:16@sha256:17e67d7b9890c99b055ba1e0d5c5be4ec27c9d3a72bda32db24a5e5d8a85af0c
+    container_name: nimbus-postgres
+    environment:
+      POSTGRES_DB: nimbus
+      POSTGRES_USER: nimbus
+      POSTGRES_PASSWORD: nimbus
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - nimbus_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nimbus -d nimbus"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  qdrant:
+    image: qdrant/qdrant:latest@sha256:75eab8c4ba42096724fdcfde8b4de0b5713d529dde32f285a1f86fdcb2c9e50c
+    container_name: nimbus-qdrant
+    ports:
+      - "127.0.0.1:6390:6333"
+      - "127.0.0.1:6391:6334"
+    volumes:
+      - nimbus_qdrant_data:/qdrant/storage
+
+  neo4j:
+    image: neo4j:5@sha256:362542416de6c09a971484d1893878016cc3b5cdec166e54b1c824a220ecd6b9
+    container_name: nimbus-neo4j
+    environment:
+      NEO4J_AUTH: neo4j/nimbus-password
+      NEO4J_server_memory_heap_initial__size: 512m
+      NEO4J_server_memory_heap_max__size: 1G
+    ports:
+      - "127.0.0.1:7474:7474"
+      - "127.0.0.1:7687:7687"
+    volumes:
+      - nimbus_neo4j_data:/data
+      - nimbus_neo4j_logs:/logs
+
+  minio:
+    image: elestio/minio@sha256:25348a257f1ece1b192f25f6cd9854618fa86422ac87b494b5d4e629c556d4bd
+    container_name: nimbus-minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: nimbus
+      MINIO_ROOT_PASSWORD: nimbus-password
+    ports:
+      - "127.0.0.1:${MINIO_PORT:-9000}:9000"
+      - "127.0.0.1:${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - nimbus_minio_data:/data
+
+volumes:
+  nimbus_postgres_data:
+  nimbus_qdrant_data:
+  nimbus_neo4j_data:
+  nimbus_neo4j_logs:
+  nimbus_minio_data:

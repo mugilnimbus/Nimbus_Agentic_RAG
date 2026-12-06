@@ -1,0 +1,19 @@
+# Same line endings on every machine
+* text=auto eol=lf
+
+# Binary files: never converted
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.docx binary
+*.png binary
+
+# The bundled dataset keeps its exact bytes, so checksums and CRLF fixtures stay stable
+eval_data/** -text
+
+# Windows launcher
+*.bat text eol=crlf
+graphify-out/graph.json merge=graphify

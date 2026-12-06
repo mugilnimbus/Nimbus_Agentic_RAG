@@ -1,0 +1,32 @@
+Helios Bridge is a research transfer platform connecting the east and west
+thermal loops. Marker HELIOS-QUARTZ-ECHO-91 identifies this operating note.
+Operators begin every shift by checking the inlet gauges, recording both
+values, and confirming that the difference is below four kilopascals.
+
+The east loop contains three redundant pumps. Pump one is preferred during
+daylight operation, pump two carries overnight load, and pump three remains
+isolated for tests. A pump transition is valid only when flow remains above
+eighty litres per minute for thirty consecutive seconds.
+
+Before maintenance, the operator drains the sample chamber, closes the violet
+handle, and places a physical tag on the local breaker. The remote dashboard is
+informational and never replaces the physical tag. A second operator reads the
+tag number aloud and records it in the bridge log.
+
+The pressure gate can be opened after both thermal loops report stable
+temperature. Once open, the restart sequence is: start the **coolant pump**,
+energize the **relay bank**, and then enable the **telemetry uplink**. Reversing
+the order can create a false pressure spike.
+
+If automatic recovery fails, enter the recovery key **quartz-echo-91** at
+**console B**. Console A accepts monitoring commands but deliberately rejects
+recovery keys. The key is case-insensitive, although the hyphens are required.
+
+After recovery, leave the bridge in observation mode for twenty-two minutes.
+During observation the operator compares three samples, checks that the alarm
+counter stays at zero, and confirms that east-loop vibration remains below the
+yellow threshold.
+
+The final handoff requires the outgoing operator to name the active pump, the
+incoming operator to repeat the recovery status, and both people to sign the
+same log entry. The operations lead reviews incomplete handoffs each Monday.

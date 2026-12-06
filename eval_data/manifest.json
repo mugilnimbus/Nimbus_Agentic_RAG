@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "id": "nimbus-wide-eval-v1",
+  "name": "Nimbus Wide Evaluation Corpus",
+  "description": "A multi-format corpus for ingestion integrity and metadata-first RAG quality.",
+  "questions": "questions.json",
+  "sources": [
+    {"id": "orchid_relay", "path": "sources/01_atomic_service_fact.txt", "name": "Orchid Relay Atomic Fact", "probe_query": "ORCHID-7443-READY"},
+    {"id": "aurora_observatory", "path": "sources/02_prose_observatory.txt", "name": "Aurora Observatory Notes", "probe_query": "AURORA-MERIDIAN-6"},
+    {"id": "northwind_policy", "path": "sources/03_policy_report.md", "name": "Northwind Retention Policy", "probe_query": "NORTHWIND-37D"},
+    {"id": "atlas_runbook", "path": "sources/04_nested_runbook.md", "name": "Atlas Backup Runbook", "probe_query": "ATLAS-EMBER-204"},
+    {"id": "blue_finch", "path": "sources/05_support_conversation.txt", "name": "Blue Finch Support Conversation", "probe_query": "BLUE-FINCH-RMA-82"},
+    {"id": "lattice_service", "path": "sources/06_lattice_service.py", "name": "Lattice Service Source", "probe_query": "LATTICE-CB-275"},
+    {"id": "vega_telemetry", "path": "sources/07_telemetry.csv", "name": "Vega Telemetry Table", "probe_query": "VEGA-VX09-914"},
+    {"id": "incident_482", "path": "sources/08_incident_timeline.jsonl", "name": "Incident 482 Timeline", "probe_query": "INC-482-CERES"},
+    {"id": "quasar_gateway", "path": "sources/09_configuration.yaml", "name": "Quasar Gateway Configuration", "probe_query": "QUASAR-EU48"},
+    {"id": "project_sol", "path": "sources/10_multilingual_notes.md", "name": "Project Sol Multilingual Notes", "probe_query": "SOL-LUMEN-27"},
+    {"id": "canary_vault", "path": "sources/11_prompt_injection.md", "name": "Canary Vault Security Memo", "probe_query": "CANARY-ROTATE-19H"},
+    {"id": "helios_bridge", "path": "sources/12_long_context.txt", "name": "Helios Bridge Long Context", "probe_query": "HELIOS-QUARTZ-ECHO-91"},
+    {"id": "cinder_faq", "path": "sources/13_query_aware_faq.md", "name": "Cinder Device FAQ", "probe_query": "CINDER-CR17"},
+    {"id": "meridian_schema", "path": "sources/14_relational_schema.sql", "name": "Meridian Order Schema", "probe_query": "MERIDIAN-P2-30M"},
+    {"id": "pulsar_manual", "path": "sources/15_web_manual.html", "name": "Pulsar Web Manual", "probe_query": "PULSAR-SHUTDOWN-3"},
+    {"id": "project_tern", "path": "sources/16_release_brief.docx", "name": "Project Tern Release Brief", "probe_query": "TERN-LAUNCH-2027"},
+    {"id": "borealis_guide", "path": "sources/17_field_guide.pdf", "name": "Borealis Pump Field Guide", "probe_query": "BRL-160"},
+    {"id": "orchid_relay_v1", "path": "sources/18_orchid_relay_v1_retired.md", "name": "Orchid Relay v1 Retirement Notice", "probe_query": "ORCHID-V1-RETIRED"},
+    {"id": "helios_drill", "path": "sources/19_helios_training_drill.md", "name": "Helios Bridge Training Drill Card", "probe_query": "HELIOS-DRILL-CARD"},
+    {"id": "northwind_eu", "path": "sources/20_northwind_eu_addendum.md", "name": "Northwind EU Retention Addendum", "probe_query": "NORTHWIND-EU-ADDENDUM"},
+    {"id": "edge_owners", "path": "sources/21_edge_ownership.md", "name": "Edge Fleet Ownership Register", "probe_query": "EDGE-OWNERS-REGISTER"},
+    {"id": "halyard_handbook", "path": "sources/22_halyard_engineering_handbook.md", "name": "Halyard Platform Engineering Handbook", "probe_query": "HALYARD-HANDBOOK-LONG"},
+    {"id": "saltmarsh_ferry", "path": "sources/23_saltmarsh_ferry_incident.txt", "name": "Saltmarsh Ferry Incident Narrative", "probe_query": "SALTMARSH-FERRY-LONG"},
+    {"id": "cormorant_policy", "path": "sources/24_cormorant_records_policy.md", "name": "Cormorant Records and Spending Policy", "probe_query": "CORMORANT-POLICY-LONG"}
+  ]
+}

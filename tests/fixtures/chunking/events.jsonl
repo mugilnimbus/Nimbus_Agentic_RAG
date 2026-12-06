@@ -1,0 +1,3 @@
+{"time":"2026-07-20T11:00:00Z","event":"session_started","actor":"tester"}
+{"time":"2026-07-20T11:00:02Z","event":"metadata_searched","stores":["vector","graph","sql"]}
+{"time":"2026-07-20T11:00:03Z","event":"answer_grounded","citations":2}

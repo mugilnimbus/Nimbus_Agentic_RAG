@@ -1,0 +1,5 @@
+timestamp,service,latency_ms,status
+2026-07-20T10:00:00Z,search,42,ok
+2026-07-20T10:01:00Z,search,87,warning
+2026-07-20T10:02:00Z,ingestion,55,ok
+2026-07-20T10:03:00Z,graph,133,warning

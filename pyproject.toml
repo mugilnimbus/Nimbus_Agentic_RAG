@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nimbus-agentic-rag"
+version = "0.1.0"
+description = "Metadata-first agentic RAG with selectable chunking and independent detail stores"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.12"
+dependencies = [
+    "pymupdf>=1.24.0",
+    "python-docx>=1.1.0",
+    "pypdf>=6.14.2",
+    "psycopg[binary]>=3.1",
+    "neo4j>=5.0",
+    "minio>=7.2",
+    "openai>=2.0.0",
+    "httpx>=0.27.0",
+    "mcp>=1.0,<2",
+    "langchain-openai>=1.8",
+    "langchain-core>=1.8",
+    "langgraph>=1.2",
+    "langchain-text-splitters>=1.1",
+    "flashrank>=0.2.10",
+    "rank-bm25>=0.2.2",
+]
+
+[project.scripts]
+nimbus-server = "api.server:main"
+nimbus-bench = "bench_api.server:main"
+
+[tool.uv]
+package = true
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"prompts" = ["**/*.md", "**/*.json"]
+"api" = ["static/*.html", "static/*.js", "static/*.css", "static/*.png"]
+"bench_api" = ["static/*.html", "static/*.js", "static/vendor/*.js", "static/vendor/*.txt"]
+
+[project.optional-dependencies]
+audio = [
+    "imageio-ffmpeg>=0.5.0",
+    "openai-whisper>=20250625",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.19,<3",
+    "pytest>=8.0",
+    "ruff>=0.12.0",
+    "websockets>=15",
+]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "src"]
+
+[tool.mypy]
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+# Optional OCR and audio dependencies, FlashRank, and rank-bm25. They have no type information or are not installed.
+module = ["fitz", "imageio_ffmpeg", "numpy", "whisper", "whisper.*", "flashrank", "flashrank.*", "rank_bm25"]
+ignore_missing_imports = true
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["F", "E9"]

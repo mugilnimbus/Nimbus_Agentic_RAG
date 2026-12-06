@@ -1,0 +1,11 @@
+Conversation marker: BLUE-FINCH-RMA-82
+
+[09:02] Customer: My April invoice shows two support-plan charges.
+[09:03] Agent: I found the duplicate line and issued credit note CN-441.
+[09:04] Customer: Thank you. I also need a replacement for the cracked reader.
+
+[09:05] Agent: Let us switch topics to the hardware replacement.
+[09:06] Agent: I created RMA-82 for the Blue Finch reader.
+[09:07] Customer: Can it arrive before Friday?
+[09:08] Agent: Yes. I selected the Parcel Kite courier with priority service.
+[09:09] Agent: The replacement ships after the serial photograph is approved.
